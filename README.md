@@ -10,61 +10,54 @@ To write a program to predict daily temperature , PM2.5 pollution level and Ener
 1. Hardware – PCs
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
-## Algorithm
-1.Algorithm:
-2.Import the required libraries such as Pandas and RandomForestClassifier.
-3.Create a dataset containing temperature, humidity and weather conditions.
-4.Separate the input features and target variable.
-5.Train the Random Forest Classifier using the dataset.
-6.Predict the weather condition and display the output.
-
+## Algorithm:
+1. Import the required libraries such as Pandas and RandomForestClassifier.
+2. Create a dataset containing temperature, humidity and weather conditions.
+3. Separate the input features and target variable.
+4. Train the Random Forest Classifier using the dataset.
+5. Predict the weather condition and display the output.
 
 ## Program:
 ```
 /*
 Program to implement the Random Forest Algorithm to predict daily temperature , PM2.5 pollution level and Energy based on environmental sensor data.
-Developed by: RAHUL RP
-Register Number: 212224240125
-
-# Step 1: Import libraries
+Developed by: ABINITHI H
+RegisterNumber:  212225240003
+*/
+```
+```
 import pandas as pd
-from google.colab import files
 from sklearn.ensemble import RandomForestClassifier
 
-# Step 2: Upload dataset
-uploaded = files.upload()
-df = pd.read_csv(next(iter(uploaded)))
+# Create dataset
+data = {
+    'Temperature': [25, 30, 20, 35, 28, 22, 32, 18, 27, 33],
+    'Humidity': [80, 60, 90, 40, 70, 85, 50, 95, 75, 45],
+    'Weather': ['Rainy', 'Sunny', 'Rainy', 'Sunny', 'Cloudy',
+                'Rainy', 'Sunny', 'Rainy', 'Cloudy', 'Sunny']
+}
 
-# Step 3: Clean column names
-df.columns = df.columns.str.strip()
-df.columns = df.columns.str.lower()
+df = pd.DataFrame(data)
 
-# Step 4: Display dataset
 print("Weather Dataset:")
-print(df.head())
+print(df)
 
-print("\nAvailable Columns:")
-print(df.columns.tolist())
+# Input and output
+X = df[['Temperature', 'Humidity']]
+y = df['Weather']
 
-# Step 5: Select input and output
-X = df[['temperature', 'humidity']]
-y = df['weather']
+# Create Random Forest model
+model = RandomForestClassifier(n_estimators=100, random_state=42)
 
-# Step 6: Create Random Forest model
-model = RandomForestClassifier(
-    n_estimators=100,
-    random_state=42
-)
-
-# Step 7: Train model
+# Train the model
 model.fit(X, y)
 
 print("\nModel Training Completed Successfully")
 
-# Step 8: Predict weather
+# Predict weather
 new_data = pd.DataFrame({
-    'temperature': [29],
-    'humidity': [65]
+    'Temperature': [29],
+    'Humidity': [65]
 })
 
 prediction = model.predict(new_data)
@@ -73,11 +66,10 @@ print("\nTemperature: 29")
 print("Humidity: 65")
 print("Predicted Weather:", prediction[0])
 
-*/
 ```
 
 ## Output:
-<img width="922" height="314" alt="image" src="https://github.com/user-attachments/assets/4a30a994-7ba1-4a2a-b27c-ca18f7f63098" />
+<img width="636" height="427" alt="image" src="https://github.com/user-attachments/assets/de05fa20-46ea-41eb-8d2f-928447e1730b" />
 
 
 
